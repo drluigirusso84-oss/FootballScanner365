@@ -1,16 +1,17 @@
-# Football Scanner 365 — prova tecnica Android (codice sorgente)
+# Football Scanner 365 - Android diagnostic test
 
-Questo progetto NON è un APK pronto, né un lettore di quote Bet365 verificato. È un esperimento locale per capire se il servizio di accessibilità Android può vedere il testo mostrato dall'app Diretta.it quando è aperta.
+Versione sperimentale di verifica lettura quote **dalla pagina web visibile** su Diretta.it.
 
-## Compilazione
-1. Aprire la cartella in Android Studio (Gradle e Android SDK necessari).
-2. Eseguire Sync e Build > Build APK(s).
-3. Installare l'APK di debug su un dispositivo Android.
-4. Aprire l'app, attivare il servizio di accessibilità nelle Impostazioni Android, aprire Diretta.it e una pagina campionato, tornare nell'app e premere **Verifica testo rilevato**.
+- Apri un campionato nell'app.
+- Scorri alla pagina con partite e quote.
+- Premi **Leggi quote visibili**.
+- Filtra in categoria 1 (entrambe <= 3), 2 (quota maggiore >4 e <7.5), 3 (entrambe tra 2.8 e 4 inclusi).
+- Le squadre escluse sono salvate separatamente per categoria.
 
-## Privacy e limiti
-- Il servizio acquisisce solo i nodi testuali delle schermate il cui nome pacchetto contiene `livesport` o `flashscore`. Verificare il nome pacchetto effettivo sul dispositivo: potrebbe essere differente.
-- I testi rilevati rimangono in preferenze private sul dispositivo; nessun invio in rete.
-- L'accessibilità può mostrare testi incompleti e non legge schermate di altre app quando non sono in primo piano.
-- Non esiste qui un aggiornamento periodico ogni minuto, né il riconoscimento certo del bookmaker, né i filtri di produzione.
-- Prima di implementare acquisizione automatica sistematica, verificare permessi e condizioni d'uso della fonte.
+## Limitazioni
+Il lettore usa selettori HTML sperimentali e può non trovare i valori; le quote non sono certificate come Bet365.
+Non è una soluzione di raccolta automatica ogni minuto né in background, e non può garantire la compatibilità con il sito. 
+Prima di creare un servizio di raccolta sistematica verificare i termini d'uso e le autorizzazioni necessarie.
+
+## APK
+GitHub Actions crea un APK di test in **Artifacts > FootballScanner365-Test-APK**.
