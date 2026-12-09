@@ -1,17 +1,24 @@
-# Football Scanner 365 - Android diagnostic test
+# Football Scanner 365 - Preferiti di Diretta.it (prova Android)
 
-Versione sperimentale di verifica lettura quote **dalla pagina web visibile** su Diretta.it.
+Un'app **companion** installata insieme all'app originale Diretta.it, senza alterare il codice dell'app proprietaria.
 
-- Apri un campionato nell'app.
-- Scorri alla pagina con partite e quote.
-- Premi **Leggi quote visibili**.
-- Filtra in categoria 1 (entrambe <= 3), 2 (quota maggiore >4 e <7.5), 3 (entrambe tra 2.8 e 4 inclusi).
-- Le squadre escluse sono salvate separatamente per categoria.
+## Funzionamento
+- Attiva il servizio di accessibilità Football Scanner 365 nelle impostazioni Android.
+- Apri Diretta.it e visualizza un campionato con le quote 1X2.
+- Football Scanner 365 prova a leggere i testi **disponibili all'accessibilità**, senza screenshot né OCR.
+- Compare un piccolo pulsante flottante ⭐ quando Diretta.it è sullo schermo: toccalo per aprire i Preferiti filtrati.
+- I Preferiti vengono calcolati da 3 categorie indipendenti e da 3 liste di esclusioni (modificabili).
+- Le partite lette e le soglie sono memorizzate **solo localmente** per massimo 24 ore (nessun database remoto).
 
-## Limitazioni
-Il lettore usa selettori HTML sperimentali e può non trovare i valori; le quote non sono certificate come Bet365.
-Non è una soluzione di raccolta automatica ogni minuto né in background, e non può garantire la compatibilità con il sito. 
-Prima di creare un servizio di raccolta sistematica verificare i termini d'uso e le autorizzazioni necessarie.
+## Filtri
+1. Le quote 1 e 2 devono essere entrambe <= 3.00.
+2. La quota più alta tra 1 e 2 deve essere > 4.00 e < 7.50.
+3. Le quote 1 e 2 devono essere entrambe fra 2.80 e 4.00 (estremi inclusi). La X non entra nel filtro.
 
-## APK
-GitHub Actions crea un APK di test in **Artifacts > FootballScanner365-Test-APK**.
+## Limiti della prova
+- Non è possibile aggiungere una scheda direttamente **dentro** l'APK originale Diretta.it senza modificarlo; il pulsante flottante e l'elenco sono nella nostra app separata.
+- La lettura non è verificata con l'ultima versione di Diretta.it su un telefono reale: può mostrare "dati insufficienti".
+- La vista di un campionato può richiedere scorrimento manuale; niente riconoscimento automatico delle partite fuori schermo.
+- Il bookmaker non è mostrato nell'elenco: **non si può certificare che tutte le quote siano Bet365**.
+- La lettura funziona solo con Diretta.it visibile e con il servizio abilitato. Android non garantisce letture a schermo spento o mentre si usano altre app.
+- Non è integrato un feed dati, non vengono effettuate scommesse e non è garantito che un accesso automatizzato ai contenuti sia consentito dai termini del servizio.

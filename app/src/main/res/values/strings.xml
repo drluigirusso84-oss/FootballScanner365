@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Football Scanner 365</string>
+    <string name="accessibility_description">Legge localmente, soltanto quando Diretta.it è visibile, i testi delle partite e delle quote esposti attraverso l’accessibilità di Android. Non legge altre applicazioni, non effettua scommesse e non invia dati online.</string>
+</resources>
